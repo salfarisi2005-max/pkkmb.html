@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Panel Absensi Mentor - UNILAM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --navy-900: #152159;
+        --navy-700: #1e3a8f;
+        --teal-600: #0f8a8c;
+        --teal-500: #16a0a1;
+        --lime-500: #a9c73b;
+        --bg: #f1f5f9;
+        --surface: #ffffff;
+        --border: #e1e5f1;
+        --ink-900: #1b2238;
+        --ink-600: #5b6175;
+        --ink-400: #8d92a6;
+        --radius-lg: 22px;
+        --radius-md: 14px;
+        --radius-sm: 10px;
+        --bottomnav-h: 74px;
+        --shadow-card:
+          0 2px 14px rgba(21, 33, 89, 0.07), 0 1px 2px rgba(21, 33, 89, 0.05);
+        --font-display: "Lora", serif;
+        --font-sans: "Plus Jakarta Sans", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--bg);
+        color: var(--ink-900);
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header.topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--navy-900);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 14px 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+        flex-shrink: 0;
+      }
+      .brand-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .brand strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 14px;
+        color: #fff;
+        line-height: 1.2;
+      }
+      .brand span {
+        font-size: 10px;
+        color: #aeb6e0;
+        letter-spacing: 0.05em;
+      }
+      .navbar-tag {
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #67e8f9;
+        background: rgba(6, 182, 212, 0.15);
+        border: 1px solid rgba(6, 182, 212, 0.35);
+        padding: 5px 12px;
+        border-radius: 99px;
+      }
+      .menu-toggle-btn {
+        display: none;
+        background: rgba(255, 255, 255, 0.08);
+        border: none;
+        color: #fff;
+        padding: 9px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .layout {
+        flex: 1;
+        display: flex;
+        position: relative;
+      }
+      aside.sidebar {
+        width: 280px;
+        flex-shrink: 0;
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 22px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        transition: margin-left 0.25s ease;
+      }
+      aside.sidebar.collapsed {
+        margin-left: -280px;
+      }
+      .sidebar-title {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--navy-900);
+        padding: 0 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0;
+      }
+      .sidebar-close-btn {
+        display: none;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        color: var(--ink-600);
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .group-list {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .group-btn {
+        width: 100%;
+        text-align: left;
+        padding: 11px 14px;
+        border-radius: var(--radius-sm);
+        border: none;
+        background: transparent;
+        color: var(--ink-600);
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .group-btn:hover {
+        background: var(--bg);
+        color: var(--ink-900);
+      }
+      .group-btn.active {
+        background: var(--navy-900);
+        color: #fff;
+        box-shadow: var(--shadow-card);
+      }
+      .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(21, 33, 89, 0.4);
+        z-index: 40;
+      }
+      .overlay.show {
+        display: block;
+      }
+
+      main {
+        flex: 1;
+        padding: 24px;
+        max-width: 1180px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .page-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .page-head .eyebrow {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--teal-500);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin: 0;
+      }
+      .page-head h1 {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--navy-900);
+        margin: 3px 0 0;
+      }
+
+      .action-bar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .date-input {
+        font-family: var(--font-sans);
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--ink-900);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        padding: 7px 16px;
+        outline: none;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-sans);
+        font-size: 12.5px;
+        font-weight: 700;
+        padding: 9px 16px;
+        border-radius: var(--radius-sm);
+        border: none;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          transform 0.1s;
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn-primary {
+        background: var(--teal-500);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--teal-600);
+      }
+      .btn-success {
+        background: #16a34a;
+        color: #fff;
+      }
+      .btn-success:hover {
+        background: #15803d;
+      }
+
+      .card {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+      }
+      .card-head {
+        padding: 16px 20px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .card-head h3 {
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--navy-900);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .badge-kelompok {
+        font-size: 10px;
+        background: rgba(21, 33, 89, 0.08);
+        color: var(--navy-900);
+        padding: 4px 10px;
+        border-radius: 99px;
+        font-weight: 800;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 700px;
+      }
+      thead th {
+        background: var(--bg);
+        color: var(--ink-600);
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        padding: 14px;
+        text-align: left;
+      }
+      tbody tr {
+        border-top: 1px solid var(--border);
+      }
+      tbody tr:hover {
+        background: #f8fafc;
+      }
+      tbody td {
+        padding: 12px 14px;
+        font-size: 13px;
+      }
+      .col-no {
+        text-align: center;
+        font-weight: 700;
+        color: var(--navy-900);
+        width: 64px;
+      }
+      .col-name {
+        font-weight: 700;
+        color: var(--ink-900);
+      }
+
+      /* Dropdown Styling */
+      .select-status {
+        width: 100%;
+        max-width: 130px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 700;
+        outline: none;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        background-color: #f8fafc;
+      }
+      .select-status[data-status="Hadir"] {
+        background: #dcfce7;
+        color: #15803d;
+        border-color: #bbf7d0;
+      }
+      .select-status[data-status="Sakit"] {
+        background: #fef3c7;
+        color: #b45309;
+        border-color: #fde68a;
+      }
+      .select-status[data-status="Izin"] {
+        background: #dbeafe;
+        color: #1d4ed8;
+        border-color: #bfdbfe;
+      }
+      .select-status[data-status="Alpha"] {
+        background: #fee2e2;
+        color: #b91c1c;
+        border-color: #fecaca;
+      }
+      .select-status[data-status="Belum Mulai"] {
+        background: #f1f5f9;
+        color: var(--ink-600);
+        border-color: var(--border);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: var(--navy-900);
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: var(--radius-sm);
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        display: none;
+        z-index: 100;
+      }
+
+      @media (max-width: 1023px) {
+        .menu-toggle-btn {
+          display: inline-flex;
+        }
+        aside.sidebar {
+          position: fixed;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          z-index: 45;
+          transform: translateX(-100%);
+          transition: transform 0.25s ease;
+          padding-top: 90px;
+        }
+        aside.sidebar.open {
+          transform: translateX(0);
+        }
+      }
+      @media (min-width: 768px) {
+        .sidebar-close-btn {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="unilam.png" alt="Logo UNILAM" />
+        </div>
+        <div>
+          <strong>UNIVERSITAS</strong>
+          <span>LA TANSA MASHIRO</span>
+        </div>
+      </div>
+      <div>
+        <span class="navbar-tag">Absensi Mentor</span>
+      </div>
+      <button
+        class="menu-toggle-btn"
+        id="menuToggle"
+        aria-label="Buka menu kelompok"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          width="22"
+          height="22"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="layout">
+      <div class="overlay" id="sidebarOverlay"></div>
+      <aside class="sidebar" id="sidebar">
+        <p class="sidebar-title">
+          Daftar Kelompok PKKMB
+          <button
+            class="sidebar-close-btn"
+            id="sidebarCloseBtn"
+            aria-label="Tutup daftar kelompok"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              width="16"
+              height="16"
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </p>
+        <div class="group-list" id="groupList"></div>
+      </aside>
+
+      <main>
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Manajemen Presensi Mahasiswa</p>
+            <h1 id="pageTitle">Absensi Kelompok 01</h1>
+          </div>
+          <div class="action-bar">
+            <input type="date" id="dateInput" class="date-input" />
+            <button class="btn btn-success" id="btnExport">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                width="14"
+                height="14"
+              >
+                <path
+                  d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"
+                />
+              </svg>
+              Ekspor (.CSV)
+            </button>
+            <button class="btn btn-primary" id="btnSimpan">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                width="14"
+                height="14"
+              >
+                <path
+                  d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"
+                />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+              Simpan Absensi
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                style="color: var(--teal-500)"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+              </svg>
+              Input Kehadiran Anggota
+              <span class="badge-kelompok" id="badgeKelompok">Kelompok 01</span>
+            </h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="col-no">No</th>
+                  <th>Nama Mahasiswa</th>
+                  <th style="width: 160px">Pagi (08:00)</th>
+                  <th style="width: 160px">Siang (13:00)</th>
+                  <th style="width: 160px">Sore (16:00)</th>
+                </tr>
+              </thead>
+              <tbody id="mentorTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" id="toastMessage">Perubahan berhasil disimpan!</div>
+
+    <script>
+      const firstNames = [
+        "Muhammad",
+        "Ahmad",
+        "Siti",
+        "Nur",
+        "Dewi",
+        "Rizky",
+        "Budi",
+        "Dedi",
+        "Agus",
+        "Putri",
+      ];
+      const lastNames = [
+        "Rizaldi",
+        "Saputra",
+        "Aminah",
+        "Hidayat",
+        "Lestari",
+        "Pratama",
+        "Santoso",
+        "Wijaya",
+        "Kurniawan",
+        "Utami",
+      ];
+      const KELOMPOK_LIST = Array.from(
+        { length: 10 },
+        (_, i) => `Kelompok ${String(i + 1).padStart(2, "0")}`,
+      );
+      const STATUS_OPTIONS = ["Hadir", "Sakit", "Izin", "Alpha"];
+
+      // Kode penyimpanan agar kompatibel dengan sistem pembacaan dashboard mahasiswa
+      const LABEL_KE_KODE = {
+        Hadir: "H",
+        Sakit: "S",
+        Izin: "I",
+        Alpha: "A",
+        "Belum Mulai": "Belum Mulai",
+      };
+      const KODE_KE_LABEL = {
+        H: "Hadir",
+        S: "Sakit",
+        I: "Izin",
+        A: "Alpha",
+        "Belum Mulai": "Belum Mulai",
+      };
+
+      let currentGroup = KELOMPOK_LIST[0];
+      let currentDate = new Date().toISOString().slice(0, 10);
+      let localDataMahasiswa = [];
+
+      document.getElementById("dateInput").value = currentDate;
+
+      function namaMahasiswa(groupNum, studentNum) {
+        return `${firstNames[(studentNum + groupNum) % 10]} ${lastNames[(studentNum * groupNum) % 10]} ${groupNum}${studentNum}`;
+      }
+
+      function generateDataAwal(groupKey) {
+        const g = parseInt(groupKey.replace("Kelompok ", ""), 10);
+        const out = [];
+        for (let s = 1; s <= 10; s++) {
+          out.push({
+            no: s,
+            nama: namaMahasiswa(g, s),
+            pagi: "Belum Mulai",
+            siang: "Belum Mulai",
+            sore: "Belum Mulai",
+          });
+        }
+        return out;
+      }
+
+      function storageKey(group, date) {
+        return `absensi:${group}:${date}`;
+      }
+
+      function muatDanRenderData() {
+        const key = storageKey(currentGroup, currentDate);
+        const dataTersimpan = localStorage.getItem(key);
+
+        if (dataTersimpan) {
+          try {
+            const payload = JSON.parse(dataTersimpan);
+            localDataMahasiswa = payload.rows.map((r, i) => ({
+              no: i + 1,
+              nama: r.nama,
+              pagi: KODE_KE_LABEL[r.pagi] || "Belum Mulai",
+              siang: KODE_KE_LABEL[r.siang] || "Belum Mulai",
+              sore: KODE_KE_LABEL[r.sore] || "Belum Mulai",
+            }));
+          } catch (e) {
+            localDataMahasiswa = generateDataAwal(currentGroup);
+          }
+        } else {
+          localDataMahasiswa = generateDataAwal(currentGroup);
+        }
+        renderTable();
+      }
+
+      function renderSidebar() {
+        const container = document.getElementById("groupList");
+        container.innerHTML = "";
+        KELOMPOK_LIST.forEach((groupName) => {
+          const btn = document.createElement("button");
+          btn.className = `group-btn ${groupName === currentGroup ? "active" : ""}`;
+          btn.innerText = groupName;
+          btn.onclick = () => {
+            currentGroup = groupName;
+            document.getElementById("pageTitle").innerText =
+              `Absensi ${currentGroup}`;
+            document.getElementById("badgeKelompok").innerText = currentGroup;
+            muatDanRenderData();
+            renderSidebar();
+            closeSidebar();
+          };
+          container.appendChild(btn);
+        });
+      }
+
+      function buatDropdownStatus(studentIndex, sesi, statusAktif) {
+        let select = `<select class="select-status" data-status="${statusAktif}" onchange="updateStatusArray(${studentIndex}, '${sesi}', this.value)">`;
+        STATUS_OPTIONS.forEach((opt) => {
+          const selected = opt === statusAktif ? "selected" : "";
+          select += `<option value="${opt}" ${selected}>${opt}</option>`;
+        });
+        select += `</select>`;
+        return select;
+      }
+
+      window.updateStatusArray = function (index, sesi, nilaiBaru) {
+        localDataMahasiswa[index][sesi] = nilaiBaru;
+        muatDanRenderData(); // re-render untuk memperbarui warna background dropdown otomatis
+      };
+
+      function renderTable() {
+        const tbody = document.getElementById("mentorTableBody");
+        tbody.innerHTML = "";
+
+        localDataMahasiswa.forEach((student, idx) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td class="col-no">${student.no}</td>
+            <td class="col-name">${student.nama}</td>
+            <td>${buatDropdownStatus(idx, "pagi", student.pagi)}</td>
+            <td>${buatDropdownStatus(idx, "siang", student.siang)}</td>
+            <td>${buatDropdownStatus(idx, "sore", student.sore)}</td>
+          `;
+          tbody.appendChild(row);
+        });
+      }
+
+      // ===== AKSI BUTTON SIMPAN =====
+      document.getElementById("btnSimpan").onclick = () => {
+        const key = storageKey(currentGroup, currentDate);
+        const payload = {
+          rows: localDataMahasiswa.map((s) => ({
+            nama: s.nama,
+            pagi: LABEL_KE_KODE[s.pagi] || "Belum Mulai",
+            siang: LABEL_KE_KODE[s.siang] || "Belum Mulai",
+            sore: LABEL_KE_KODE[s.sore] || "Belum Mulai",
+          })),
+        };
+        localStorage.setItem(key, JSON.stringify(payload));
+        showToast("Data Berhasil Disimpan Ke Storage!");
+      };
+
+      // ===== AKSI BUTTON EKSPOR CSV =====
+      document.getElementById("btnExport").onclick = () => {
+        let csvContent = "data:text/csv;charset=utf-8,";
+        csvContent += `Data Absensi UNILAM\nKelompok,${currentGroup}\nTanggal,${currentDate}\n\n`;
+        csvContent +=
+          "No,Nama Mahasiswa,Pagi (08:00),Siang (13:00),Sore (16:00)\n";
+
+        localDataMahasiswa.forEach((s) => {
+          csvContent += `${s.no},"${s.nama}",${s.pagi},${s.siang},${s.sore}\n`;
+        });
+
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute(
+          "download",
+          `Absensi_${currentGroup.replace(" ", "_")}_${currentDate}.csv`,
+        );
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      };
+
+      // ===== NOTIFIKASI TOAST =====
+      function showToast(msg) {
+        const toast = document.getElementById("toastMessage");
+        toast.innerText = msg;
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.display = "none";
+        }, 2500);
+      }
+
+      // ===== EVENT LISTENER FILTER TANGGAL =====
+      document.getElementById("dateInput").onchange = (e) => {
+        currentDate = e.target.value;
+        muatDanRenderData();
+      };
+
+      // ===== MOBILE INTERAKSI SIDEBAR =====
+      const sidebar = document.getElementById("sidebar");
+      const sidebarOverlay = document.getElementById("sidebarOverlay");
+      function openSidebar() {
+        sidebar.classList.add("open");
+        sidebarOverlay.classList.add("show");
+      }
+      function closeSidebar() {
+        sidebar.classList.remove("open");
+        sidebarOverlay.classList.remove("show");
+      }
+      document.getElementById("menuToggle").onclick = openSidebar;
+      sidebarOverlay.onclick = closeSidebar;
+      document.getElementById("sidebarCloseBtn").onclick = closeSidebar;
+
+      // STARTING POINT
+      window.addEventListener("DOMContentLoaded", () => {
+        renderSidebar();
+        muatDanRenderData();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Evaluasi | PKKMB-KT UNILAM 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============ DESIGN TOKENS — IDENTIK HOMEPAGE/MATERI ============ */
+      :root {
+        --navy-900: #152159;
+        --navy-700: #1e3a8f;
+        --navy-600: #2a4bb0;
+        --teal-600: #0f8a8c;
+        --teal-500: #16a0a1;
+        --teal-tint: #e2f3f2;
+        --lime-500: #a9c73b;
+        --lime-tint: #f2f6e0;
+        --navy-tint: #e6e9f6;
+        --bg: #f2f4fa;
+        --surface: #ffffff;
+        --border: #e1e5f1;
+        --ink-900: #1b2238;
+        --ink-600: #5b6175;
+        --ink-400: #8d92a6;
+        --radius-lg: 28px;
+        --radius-md: 18px;
+        --radius-sm: 13px;
+        --shadow-card:
+          0 2px 14px rgba(21, 33, 89, 0.07), 0 1px 2px rgba(21, 33, 89, 0.05);
+        --shadow-pop: 0 10px 24px rgba(21, 33, 89, 0.16);
+        --font-display: "Lora", serif;
+        --font-sans: "Plus Jakarta Sans", sans-serif;
+        --bottomnav-h: 74px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: var(--font-sans);
+        color: var(--ink-900);
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+      .font-display {
+        font-family: var(--font-display);
+      }
+
+      /* ============ NAVBAR — COPY EXACT DARI HOMEPAGE/MATERI ============ */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px clamp(16px, 5vw, 48px);
+        background: var(--navy-900);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 50;
+        text-decoration: none;
+      }
+      .navbar-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 9px;
+        font-weight: 700;
+        color: var(--navy-900);
+        text-align: center;
+        line-height: 1.25;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+      .navbar-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .navbar-brand-text strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 14.5px;
+        color: #fff;
+      }
+      .navbar-brand-text span {
+        font-size: 10.5px;
+        color: #aeb6e0;
+        letter-spacing: 0.04em;
+      }
+      .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 24px;
+        height: 18px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        z-index: 50;
+        padding: 0;
+      }
+      .menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: #fff;
+        border-radius: 2px;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+      .menu-toggle.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+      .navbar-links {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: #0d1735;
+        padding: 100px 32px 32px;
+        gap: 24px;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+      }
+      .navbar-links.active {
+        right: 0;
+      }
+      .navbar-links a {
+        color: #c7cce8;
+        font-size: 16px;
+        font-weight: 600;
+        transition: color 0.15s;
+        display: block;
+        text-decoration: none;
+      }
+      .navbar-links a:hover,
+      .navbar-links a.active {
+        color: #fff;
+      }
+      .navbar-links a.active {
+        border-left: 3px solid var(--lime-500);
+        padding-left: 8px;
+      }
+      @media (min-width: 768px) {
+        .menu-toggle {
+          display: none;
+        }
+        .navbar-links {
+          position: static;
+          display: flex;
+          flex-direction: row;
+          width: auto;
+          height: auto;
+          background: transparent;
+          padding: 0;
+          gap: 28px;
+          box-shadow: none;
+          transition: none;
+        }
+        .navbar-links a {
+          font-size: 13.5px;
+        }
+        .navbar-links a.active {
+          border-left: none;
+          border-bottom: 2px solid var(--lime-500);
+          padding-left: 0;
+          padding-bottom: 2px;
+        }
+      }
+
+      /* ============ HERO ============ */
+      .hero-info {
+        position: relative;
+        background-image: linear-gradient(
+          135deg,
+          rgba(21, 33, 89, 0.94) 0%,
+          rgba(15, 138, 140, 0.85) 100%
+        );
+        padding: clamp(40px, 7vw, 64px) clamp(16px, 5vw, 48px);
+        overflow: hidden;
+      }
+      .hero-info::before {
+        content: "";
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: rgba(169, 199, 59, 0.08);
+        top: -160px;
+        right: -100px;
+        pointer-events: none;
+      }
+      .hero-info::after {
+        content: "";
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        background: rgba(22, 160, 161, 0.1);
+        bottom: -80px;
+        left: -60px;
+        pointer-events: none;
+      }
+      .hero-info-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(169, 199, 59, 0.15);
+        border: 1px solid rgba(169, 199, 59, 0.35);
+        color: #c8e46a;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 14px;
+        border-radius: 99px;
+        margin-bottom: 16px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .hero-eyebrow .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--lime-500);
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.8);
+        }
+      }
+      .hero-info h1 {
+        font-family: var(--font-display);
+        font-size: clamp(24px, 4vw, 38px);
+        font-weight: 700;
+        color: #fff;
+        margin: 0 0 12px;
+        line-height: 1.2;
+      }
+      .hero-info-sub {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.7;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      /* ============ CONTENT ============ */
+      .content-wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 40px clamp(16px, 5vw, 48px);
+        padding-bottom: calc(var(--bottomnav-h) + 28px);
+      }
+      @media (min-width: 768px) {
+        .content-wrap {
+          padding-bottom: 40px;
+        }
+      }
+
+      /* ============ QUIZ CARD ============ */
+      .quiz-card {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+      }
+
+      .quiz-progress-head {
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .quiz-progress-head .lbl {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-400);
+      }
+      .quiz-progress-head .count-badge {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--ink-600);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        padding: 6px 16px;
+        white-space: nowrap;
+      }
+
+      .quiz-body {
+        padding: 24px clamp(20px, 4vw, 32px) 8px;
+      }
+
+      .q-block {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .q-block:first-child {
+        padding-top: 4px;
+      }
+      .q-block:last-child {
+        border-bottom: none;
+      }
+
+      .q-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--navy-tint);
+        color: var(--navy-900);
+        border-radius: 8px;
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+        font-weight: 800;
+        margin-right: 10px;
+        flex-shrink: 0;
+      }
+      .q-title {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--ink-900);
+        margin-bottom: 14px;
+        line-height: 1.5;
+        display: flex;
+        align-items: flex-start;
+      }
+
+      .q-options {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding-left: 34px;
+      }
+      @media (min-width: 640px) {
+        .q-options {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .q-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--bg);
+        cursor: pointer;
+        transition:
+          border-color 0.16s,
+          background 0.16s,
+          box-shadow 0.16s;
+      }
+      .q-option:hover {
+        border-color: var(--teal-500);
+        background: var(--teal-tint);
+      }
+      .q-option input {
+        accent-color: var(--teal-600);
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+      }
+      .q-option input:checked + span {
+        color: var(--navy-900);
+      }
+      .q-option:has(input:checked) {
+        border-color: var(--teal-500);
+        background: var(--teal-tint);
+        box-shadow: 0 0 0 3px rgba(22, 160, 161, 0.12);
+      }
+      .q-option span {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-600);
+      }
+
+      .quiz-submit-wrap {
+        padding: 24px clamp(20px, 4vw, 32px) 28px;
+        text-align: center;
+      }
+      .btn-submit {
+        display: inline-block;
+        background: var(--navy-900);
+        color: #fff;
+        font-size: 13.5px;
+        font-weight: 800;
+        padding: 13px 36px;
+        border-radius: var(--radius-sm);
+        border: none;
+        cursor: pointer;
+        box-shadow: var(--shadow-pop);
+        transition:
+          filter 0.18s,
+          transform 0.18s;
+      }
+      .btn-submit:hover {
+        filter: brightness(1.12);
+        transform: translateY(-1px);
+      }
+
+      /* ============ RESULT ============ */
+      .result-card {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-card);
+        margin-top: 24px;
+        padding: 32px 24px;
+        text-align: center;
+        display: none;
+      }
+      .result-card h2 {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--ink-900);
+        margin: 0 0 20px;
+      }
+      .score-ring-wrap {
+        position: relative;
+        width: 128px;
+        height: 128px;
+        margin: 0 auto 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .score-ring-wrap svg {
+        position: absolute;
+        inset: 0;
+        transform: rotate(-90deg);
+      }
+      .score-ring-center {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+      .score-ring-val {
+        font-family: var(--font-display);
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--navy-900);
+        line-height: 1;
+      }
+      .score-ring-lbl {
+        font-size: 10px;
+        color: var(--ink-400);
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        margin-top: 4px;
+      }
+      .result-summary {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--ink-600);
+        margin: 0 0 22px;
+      }
+      .result-summary b {
+        color: var(--teal-600);
+        font-weight: 800;
+      }
+      .btn-retry {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 22px;
+        background: var(--teal-tint);
+        color: var(--teal-600);
+        border: none;
+        border-radius: var(--radius-sm);
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background 0.18s,
+          color 0.18s;
+      }
+      .btn-retry:hover {
+        background: var(--teal-600);
+        color: #fff;
+      }
+
+      /* ============ FOOTER ============ */
+      .footer {
+        background: #0d1735;
+        padding: 28px clamp(16px, 5vw, 48px);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        margin-top: 56px;
+      }
+      .footer p {
+        font-size: 13px;
+        color: #4a6a9f;
+        margin: 0;
+      }
+      .footer-links {
+        display: flex;
+        gap: 20px;
+      }
+      .footer-links a {
+        font-size: 13px;
+        color: #4a6a9f;
+        text-decoration: none;
+        transition: color 0.15s;
+      }
+      .footer-links a:hover {
+        color: #aeb6e0;
+      }
+
+      /* ============ BOTTOM NAV (mobile) ============ */
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: var(--bottomnav-h);
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 6px;
+        padding-bottom: env(safe-area-inset-bottom);
+        z-index: 30;
+      }
+      .bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: var(--ink-400);
+        font-size: 10px;
+        font-weight: 700;
+        flex: 1;
+        padding: 6px 0;
+        text-decoration: none;
+      }
+      .bottom-nav a .ic {
+        width: 22px;
+        height: 22px;
+      }
+      .bottom-nav a.active {
+        color: var(--navy-900);
+      }
+      .bottom-nav a.home {
+        flex: 0 0 auto;
+        color: #fff;
+        margin-top: -30px;
+        background: var(--navy-900);
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        box-shadow: var(--shadow-pop);
+        justify-content: center;
+      }
+      .bottom-nav a.home .ic {
+        width: 24px;
+        height: 24px;
+      }
+      .bottom-nav a.home span {
+        display: none;
+      }
+      @media (min-width: 768px) {
+        .bottom-nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ============ NAVBAR — IDENTIK HOMEPAGE/MATERI ============ -->
+    <header class="navbar">
+      <a
+        href="home_page.html"
+        class="navbar-brand"
+        aria-label="PKKMB-KT UNILAM Beranda"
+      >
+        <div class="navbar-logo">
+          <img src="unilam.png" alt="Logo UNILAM" />
+        </div>
+        <div class="navbar-brand-text">
+          <strong>PKKMB-KT</strong>
+          <span>UNILAM 2026</span>
+        </div>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Buka Menu"
+      ></button>
+
+      <nav class="navbar-links" id="navbarLinks">
+        <a href="modul.html">Modul</a>
+        <a href="leaderboard.html">Papan</a>
+        <a href="dashboard_mahasiswa.html">Dashboard</a>
+        <a href="jadwal.html">Info</a>
+        <a href="profil_mahasiswa.html">Profil</a>
+      </nav>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero-info">
+      <div class="hero-info-inner">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          Evaluasi Materi
+        </div>
+        <h1>Kuis Evaluasi<br />PKKMB-KT UNILAM 2026</h1>
+        <p class="hero-info-sub">
+          Jawablah seluruh pertanyaan di bawah ini dengan benar untuk menguji
+          pemahamanmu terhadap materi PKKMB-KT.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ MAIN ============ -->
+    <div class="content-wrap">
+      <form id="quizForm">
+        <div class="quiz-card">
+          <div class="quiz-progress-head">
+            <span class="lbl">Kuis Interaktif</span>
+            <span class="count-badge" id="countBadgeLabel">10 pertanyaan</span>
+          </div>
+          <div class="quiz-body" id="questionsContainer"></div>
+          <div class="quiz-submit-wrap">
+            <button type="submit" class="btn-submit">
+              Kirim &amp; Lihat Hasil
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div class="result-card" id="resultSection">
+        <h2>Hasil Penilaian Kamu</h2>
+        <div class="score-ring-wrap">
+          <svg viewBox="0 0 36 36" width="128" height="128">
+            <path
+              stroke="#e8ebf6"
+              stroke-width="3"
+              stroke-linecap="round"
+              fill="none"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+            />
+            <path
+              id="scoreRingArc"
+              stroke="url(#sg)"
+              stroke-width="3"
+              stroke-linecap="round"
+              fill="none"
+              stroke-dasharray="0, 100"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+            />
+            <defs>
+              <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#16a0a1" />
+                <stop offset="100%" stop-color="#a9c73b" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-ring-center">
+            <div class="score-ring-val" id="scoreDisplay">0</div>
+            <div class="score-ring-lbl">Skor</div>
+          </div>
+        </div>
+        <p class="result-summary" id="resultSummary"></p>
+        <button
+          type="button"
+          class="btn-retry"
+          onclick="window.location.reload()"
+        >
+          Ulangi Kuis
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <p>© 2026 PKKMB-KT UNILAM. Semua hak dilindungi.</p>
+      <div class="footer-links">
+        <a href="#">Kebijakan Privasi</a>
+        <a href="#">Syarat &amp; Ketentuan</a>
+        <a href="#">Bantuan</a>
+      </div>
+    </footer>
+
+    <!-- ======= BOTTOM NAV (mobile only) ======= -->
+    <nav class="bottom-nav" aria-label="Navigasi bawah">
+      <a href="modul-pembekalan.html">
+        <svg
+          class="ic"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5z" />
+          <path
+            d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"
+          />
+        </svg>
+        <span>Modul</span>
+      </a>
+      <a href="leaderboard.html">
+        <svg
+          class="ic"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M12 3l1.8 3.6L18 7.2l-3 2.9.7 4.1L12 12.3l-3.7 1.9.7-4.1-3-2.9 4.2-.6z"
+          />
+          <path d="M5 21v-5M12 21v-7M19 21v-4" />
+        </svg>
+        <span>Papan</span>
+      </a>
+      <a href="dashboard.html" class="home" aria-label="Beranda">
+        <svg
+          class="ic"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 11.5 12 4l8 7.5" />
+          <path
+            d="M6 10v9.5a.5.5 0 0 0 .5.5H10v-6h4v6h3.5a.5.5 0 0 0 .5-.5V10"
+          />
+        </svg>
+        <span>Beranda</span>
+      </a>
+      <a href="evaluasi.html" class="active">
+        <svg
+          class="ic"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9 11l2 2 4-4" />
+          <rect x="4" y="4" width="16" height="16" rx="3" />
+        </svg>
+        <span>Evaluasi</span>
+      </a>
+      <a href="login.html">
+        <svg
+          class="ic"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="3.4" />
+          <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6" />
+        </svg>
+        <span>Profil</span>
+      </a>
+    </nav>
+
+    <script>
+      // ==========================================
+      // SILAKAN MASUKKAN 10 PERTANYAAN KAMU DI SINI
+      // ==========================================
+      const quizData = [
+        {
+          question: "Apa singkatan dari HTML?",
+          options: [
+            "Hyper Text Markup Language",
+            "High Text Markup Language",
+            "Hyper Text Markdown Language",
+            "Hyperlink and Text Markup Language",
+          ],
+          correctAnswer: 0, // Index dari pilihan jawaban yang benar (0 berarti pilihan pertama)
+        },
+        {
+          question:
+            "Utility class di Tailwind CSS yang digunakan untuk membuat flex container dengan arah vertikal adalah...",
+          options: ["flex-row", "flex-col", "flex-vertex", "display-block"],
+          correctAnswer: 1, // 1 berarti pilihan kedua (flex-col)
+        },
+        {
+          question: "Pertanyaan Nomor 3: Masukkan teks pertanyaanmu di sini.",
+          options: ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+          correctAnswer: 0,
+        },
+        {
+          question: "Pertanyaan Nomor 4: Masukkan teks pertanyaanmu di sini.",
+          options: ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+          correctAnswer: 0,
+        },
+        {
+          question: "Pertanyaan Nomor 5: Masukkan teks pertanyaanmu di sini.",
+          options: ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+          correctAnswer: 0,
+        },
+        {
+          question: "Pertanyaan Nomor 6: Masukkan teks pertanyaanmu di sini.",
+          options: ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+          correctAnswer: 0,
+        },
+        {
+          question: "Pertanyaan Nomor 7: Masukkan teks pertanyaanmu di sini.",
+          options: ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+          correctAnswer: 0,
+        },
+        {
+          question: "Pertanyaan Nomor 8: Masukkan teks pertanyaanmu di sini.",
+          options: ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+          correctAnswer: 0,
+        },
+        {
+          question: "Pertanyaan Nomor 9: Masukkan teks pertanyaanmu di sini.",
+          options: ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+          correctAnswer: 0,
+        },
+        {
+          question: "Pertanyaan Nomor 10: Masukkan teks pertanyaanmu di sini.",
+          options: ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+          correctAnswer: 0,
+        },
+      ];
+
+      // Mendapatkan elemen HTML
+      const container = document.getElementById("questionsContainer");
+      const form = document.getElementById("quizForm");
+      const resultSection = document.getElementById("resultSection");
+      const scoreDisplay = document.getElementById("scoreDisplay");
+      const scoreRingArc = document.getElementById("scoreRingArc");
+      const resultSummary = document.getElementById("resultSummary");
+      const countBadgeLabel = document.getElementById("countBadgeLabel");
+
+      countBadgeLabel.innerText = `${quizData.length} pertanyaan`;
+
+      // Fungsi untuk merender soal ke dalam halaman HTML secara otomatis
+      function renderQuiz() {
+        quizData.forEach((data, qIndex) => {
+          const questionBlock = document.createElement("div");
+          questionBlock.className = "q-block";
+
+          questionBlock.innerHTML = `
+                    <p class="q-title">
+                        <span class="q-number">${qIndex + 1}</span>
+                        ${data.question}
+                    </p>
+                    <div class="q-options">
+                        ${data.options
+                          .map(
+                            (option, oIndex) => `
+                            <label class="q-option">
+                                <input type="radio" name="question${qIndex}" value="${oIndex}" required>
+                                <span>${option}</span>
+                            </label>
+                        `,
+                          )
+                          .join("")}
+                    </div>
+                `;
+          container.appendChild(questionBlock);
+        });
+      }
+
+      // Jalankan fungsi render saat halaman dimuat
+      renderQuiz();
+
+      // Logika ketika kuis di-submit (Kirim & Lihat Hasil)
+      form.addEventListener("submit", function (e) {
+        e.preventDefault(); // Mencegah reload halaman bawaan form submit
+
+        let totalBenar = 0;
+
+        quizData.forEach((data, qIndex) => {
+          const selectedAnswer = form.querySelector(
+            `input[name="question${qIndex}"]:checked`,
+          );
+
+          if (
+            selectedAnswer &&
+            parseInt(selectedAnswer.value) === data.correctAnswer
+          ) {
+            totalBenar++;
+          }
+        });
+
+        // Menghitung Skor Akhir (Skala 100)
+        const skorAkhir = (totalBenar / quizData.length) * 100;
+
+        // Menampilkan bagian penilaian hasil kuis
+        scoreDisplay.innerText = skorAkhir;
+        scoreRingArc.setAttribute("stroke-dasharray", `${skorAkhir}, 100`);
+        resultSummary.innerHTML = `Kamu berhasil menjawab <b>${totalBenar}</b> dari <b>${quizData.length}</b> soal dengan benar.`;
+
+        resultSection.style.display = "block";
+
+        // Scroll otomatis langsung ke tampilan nilai setelah submit
+        resultSection.scrollIntoView({ behavior: "smooth" });
+      });
+
+      // Navbar hamburger toggle (mobile)
+      const menuToggle = document.getElementById("menuToggle");
+      const navbarLinks = document.getElementById("navbarLinks");
+      if (menuToggle) {
+        menuToggle.addEventListener("click", function () {
+          menuToggle.classList.toggle("active");
+          navbarLinks.classList.toggle("active");
+        });
+      }
+    </script>
+  </body>
+</html>

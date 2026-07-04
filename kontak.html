@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Sejarah Universitas La Tansa Mashiro</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============ TOKENS ============ */
+      :root {
+        --navy-900: #152159;
+        --navy-700: #1e3a8f;
+        --navy-600: #2a4bb0;
+        --teal-600: #0f8a8c;
+        --teal-500: #16a0a1;
+        --teal-tint: #e2f3f2;
+        --lime-500: #a9c73b;
+        --lime-tint: #f2f6e0;
+        --navy-tint: #e6e9f6;
+
+        --paper: #f6f1e4;
+        --ink: #2b2f45;
+
+        --font-display: "Lora", serif;
+        --font-sans: "Plus Jakarta Sans", sans-serif;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        color: var(--ink);
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+      }
+      .font-display {
+        font-family: var(--font-display);
+      }
+      .text-navy-900 {
+        color: var(--navy-900);
+      }
+      .text-navy-700 {
+        color: var(--navy-700);
+      }
+      .text-teal-600 {
+        color: var(--teal-600);
+      }
+      .bg-navy-900 {
+        background-color: var(--navy-900);
+      }
+      .bg-teal-600 {
+        background-color: var(--teal-600);
+      }
+      .bg-olive-600 {
+        background-color: var(--lime-500);
+      }
+      .bg-paper {
+        background-color: var(--paper);
+      }
+      .border-teal-600 {
+        border-color: var(--teal-600);
+      }
+
+      /* ============ NAVBAR — IDENTIK DENGAN HOME_PAGE.HTML ============ */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px clamp(16px, 5vw, 48px);
+        background: var(--navy-900);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 50;
+      }
+
+      /* === SAMA PERSIS DENGAN HOME_PAGE.HTML === */
+      .navbar-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 9px;
+        font-weight: 700;
+        color: var(--navy-900);
+        text-align: center;
+        line-height: 1.25;
+        flex-shrink: 0;
+      }
+      .navbar-brand-text strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 14.5px;
+        color: #fff;
+      }
+      .navbar-brand-text span {
+        font-size: 10.5px;
+        color: #aeb6e0;
+        letter-spacing: 0.04em;
+      }
+
+      /* HAMBURGER MENU BUTTON */
+      .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 24px;
+        height: 18px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        z-index: 50;
+        padding: 0;
+      }
+      .menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 2px;
+        background-color: #fff;
+        border-radius: 2px;
+        transition:
+          transform 0.3s ease,
+          opacity 0.3s ease;
+      }
+      .menu-toggle.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      .navbar-links {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: #0d1735;
+        padding: 100px 32px 32px;
+        gap: 24px;
+        transition: right 0.3s ease;
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+      }
+      .navbar-links.active {
+        right: 0;
+      }
+      .navbar-links a {
+        color: #c7cce8;
+        font-size: 16px;
+        font-weight: 600;
+        transition: color 0.15s;
+        display: block;
+      }
+      .navbar-links a:hover,
+      .navbar-links a.active {
+        color: #fff;
+      }
+      .navbar-links a.active {
+        border-left: 3px solid var(--lime-500);
+        padding-left: 8px;
+      }
+
+      @media (min-width: 768px) {
+        .menu-toggle {
+          display: none;
+        }
+        .navbar-links {
+          position: static;
+          display: flex;
+          flex-direction: row;
+          width: auto;
+          height: auto;
+          background: transparent;
+          padding: 0;
+          gap: 28px;
+          box-shadow: none;
+          transition: none;
+        }
+        .navbar-links a {
+          font-size: 13.5px;
+        }
+        .navbar-links a.active {
+          border-left: none;
+          border-bottom: 2px solid var(--lime-500);
+          padding-left: 0;
+          padding-bottom: 2px;
+        }
+      }
+
+      /* Arch Divider */
+      .arch-divider {
+        height: 22px;
+        background-repeat: repeat-x;
+        background-position: center;
+        background-size: 44px 22px;
+        opacity: 0.55;
+      }
+      .arch-divider svg {
+        display: block;
+        margin: 0 auto;
+      }
+      .prose-body p {
+        margin-bottom: 1.1rem;
+        line-height: 1.85;
+      }
+    </style>
+  </head>
+
+  <body class="bg-white">
+    <!-- ============ NAVBAR — IDENTIK DENGAN HOME_PAGE.HTML ============ -->
+    <header class="navbar">
+      <a href="#" class="navbar-brand" aria-label="PKKMB-KT UNILAM Beranda">
+        <div class="navbar-logo">
+          <img src="unilam.png" alt="Logo UNILAM" />
+        </div>
+        <div class="navbar-brand-text">
+          <strong>PKKMB-KT</strong>
+          <span>UNILAM 2026</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="navbar-links" id="navbarLinks" aria-label="Navigasi utama">
+        <a href="home_page.html">Beranda</a>
+        <a href="sejarah.html">Tentang</a>
+        <a href="informasi.html">Informasi</a>
+        <a href="jadwal.html">Jadwal</a>
+        <a href="kontak.html" class="active">Kontak</a>
+      </nav>
+    </header>
+
+    <section id="kontak" class="py-12 px-4 max-w-6xl mx-auto flex-grow w-full">
+      <div class="text-center mb-10">
+        <h1 class="text-3xl font-extrabold text-[#11235a] sm:text-4xl">
+          Hubungi Kami
+        </h1>
+        <p class="mt-3 text-base text-gray-500 max-w-xl mx-auto">
+          Punya pertanyaan atau ingin berdiskusi terkait pelaksanaan PKKMB-KT?
+          Silakan kirimkan pesan Anda di bawah ini.
+        </p>
+      </div>
+
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white p-8 rounded-2xl shadow-sm border border-gray-100"
+      >
+        <div class="space-y-6 justify-between flex flex-col">
+          <div>
+            <h2 class="text-xl font-bold text-[#11235a] mb-4">
+              Informasi Kontak
+            </h2>
+            <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+              Kami akan dengan senang hati membantu mengatasi kendala atau
+              menjawab pertanyaan Anda secepat mungkin.
+            </p>
+
+            <div class="space-y-4">
+              <div class="flex items-start space-x-4">
+                <div class="bg-blue-50 p-3 rounded-xl text-[#11235a]">
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 text-sm">
+                    Alamat Kampus
+                  </h4>
+                  <p class="text-gray-500 text-xs mt-0.5">
+                    Jl. Raya Utama No. 10, Rangkasbitung, Banten
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start space-x-4">
+                <div class="bg-blue-50 p-3 rounded-xl text-[#11235a]">
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 002-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 text-sm">
+                    Email Resmi
+                  </h4>
+                  <p class="text-gray-500 text-xs mt-0.5">
+                    support@mywebsite.com
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+          <form action="#" method="POST" class="space-y-4">
+            <div>
+              <label
+                for="name"
+                class="block text-xs font-medium text-gray-700 mb-1"
+                >Nama Lengkap</label
+              >
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#11235a] focus:border-[#11235a] outline-none transition bg-white"
+              />
+            </div>
+
+            <div>
+              <label
+                for="email"
+                class="block text-xs font-medium text-gray-700 mb-1"
+                >Alamat Email</label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#11235a] focus:border-[#11235a] outline-none transition bg-white"
+              />
+            </div>
+
+            <div>
+              <label
+                for="subject"
+                class="block text-xs font-medium text-gray-700 mb-1"
+                >Subjek Pesan</label
+              >
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                required
+                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#11235a] focus:border-[#11235a] outline-none transition bg-white"
+              />
+            </div>
+
+            <div>
+              <label
+                for="message"
+                class="block text-xs font-medium text-gray-700 mb-1"
+                >Isi Pesan</label
+              >
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#11235a] focus:border-[#11235a] outline-none transition bg-white resize-none"
+              ></textarea>
+            </div>
+
+            <a
+              href="mailto:salfarisi2005@gmail.c"
+              type="submit"
+              class="w-full inline-block text-center bg-[#11235a] hover:bg-[#1a3175] text-white font-medium text-sm py-2.5 px-4 rounded-lg transition duration-300 shadow-md transform active:scale-[0.98] cursor-pointer"
+            >
+              Kirim Pesan
+            </a>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      class="bg-[#0d1638] text-slate-400 text-center py-10 px-5 text-xs sm:text-sm"
+    >
+      <img src="unilam.png" class="h-14 w-auto mx-auto mb-4 opacity-90" />
+      <p>
+        &copy; Universitas La Tansa Mashiro. Sejarah disusun dari arsip internal
+        yayasan.
+      </p>
+    </footer>
+
+    <script>
+      lucide.createIcons();
+
+      const menuToggle = document.getElementById("menuToggle");
+      const navbarLinks = document.getElementById("navbarLinks");
+
+      menuToggle.addEventListener("click", () => {
+        menuToggle.classList.toggle("active");
+        navbarLinks.classList.toggle("active");
+      });
+
+      const links = navbarLinks.querySelectorAll("a");
+      links.forEach((link) => {
+        link.addEventListener("click", () => {
+          menuToggle.classList.remove("active");
+          navbarLinks.classList.remove("active");
+        });
+      });
+    </script>
+  </body>
+</html>
