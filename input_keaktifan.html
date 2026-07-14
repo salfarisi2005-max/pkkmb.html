@@ -25,7 +25,7 @@
     </style>
   </head>
   <body
-    class="bg-slate-900 text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-indigo-500 selection:text-white"
+    class="bg-slate-50 text-slate-800 min-h-screen relative overflow-x-hidden selection:bg-indigo-500 selection:text-white"
   >
     <!-- Ornamen Background Estetik (Glow Effect) -->
     <div
@@ -41,100 +41,126 @@
     <!-- Container Utama -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 relative z-10">
       <!-- Header Dashboard yang Lebih Mewah -->
-      <header
-        class="mb-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6 border-b border-slate-800 pb-6"
-      >
-        <div>
-          <div class="flex items-center gap-3 mb-2">
-            <span
-              class="px-3 py-1 text-xs font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20"
-            >
-              Sistem Informasi PKKMB
-            </span>
-          </div>
-          <h1
-            class="text-3xl font-extrabold text-white tracking-tight sm:text-4xl bg-gradient-to-r bg-clip-text text-transparent from-white via-slate-200 to-slate-400"
+      <header class="mb-10 border-b border-slate-200 pb-6">
+        <div class="flex items-center gap-3 mb-2">
+          <span
+            class="px-3 py-1 text-xs font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 rounded-full border border-indigo-500/20"
           >
-            Input Keaktifan & Pelanggaran
-          </h1>
-          <p class="text-sm text-slate-400 mt-1">
-            Kelola poin kedisiplinan dan apresiasi mahasiswa baru secara
-            presisi.
-          </p>
+            Sistem Informasi PKKMB
+          </span>
         </div>
-
-        <!-- Info Profil Panitia -->
-        <div
-          class="flex items-center gap-3.5 bg-slate-800/40 backdrop-blur-md p-3.5 px-5 rounded-2xl border border-slate-700/50 shadow-xl shadow-slate-950/20"
+        <h1
+          class="text-3xl font-extrabold text-slate-900 tracking-tight sm:text-4xl bg-gradient-to-r bg-clip-text text-transparent from-slate-900 via-slate-700 to-slate-500"
         >
-          <div
-            class="w-11 h-11 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-600/20"
-          >
-            <i class="fa-solid fa-shield-halved text-lg"></i>
-          </div>
-          <div>
-            <p class="text-sm font-bold text-slate-200">Tim Komisi Disiplin</p>
-            <p
-              class="text-xs text-emerald-400 flex items-center gap-1.5 mt-0.5 font-medium"
-            >
-              <span
-                class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"
-              ></span>
-              Sesi Pengawasan Aktif
-            </p>
-          </div>
-        </div>
+          Input Keaktifan & Pelanggaran
+        </h1>
+        <p class="text-sm text-slate-400 mt-1">
+          Kelola poin kedisiplinan dan apresiasi mahasiswa baru secara presisi.
+        </p>
       </header>
 
       <!-- Form Identitas Mahasiswa Baru -->
       <section
-        class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-slate-700/40 shadow-xl shadow-slate-950/20 mb-8 transition-all hover:border-slate-700/80"
+        class="bg-white backdrop-blur-md rounded-2xl p-6 md:p-8 border border-slate-200 shadow-xl shadow-slate-200/60 mb-8 transition-all hover:border-slate-300"
       >
-        <h2 class="text-lg font-bold text-white mb-6 flex items-center gap-3">
+        <h2
+          class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-3"
+        >
           <span class="w-1.5 h-6 bg-indigo-500 rounded-full"></span>
           <i class="fa-solid fa-user-graduate text-indigo-400"></i> Validasi
           Identitas Mahasiswa
         </h2>
-        <!-- Menggunakan grid-cols-2 agar seimbang setelah dropdown dihapus -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Input NPM -->
-          <div>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-[1fr_220px] gap-6 items-start"
+        >
+          <!-- Combobox Cari & Pilih Nama Maba -->
+          <div class="relative">
             <label
               class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5"
-              >Nomor Pokok Mahasiswa (NPM)</label
+              >Cari Nama Mahasiswa Baru</label
             >
             <div class="relative">
               <span
-                class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-500"
+                class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"
+              >
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </span>
+              <input
+                type="text"
+                id="searchMaba"
+                autocomplete="off"
+                placeholder="Ketik nama maba, contoh: Ahmad..."
+                class="w-full pl-11 pr-10 py-3 bg-white rounded-xl border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all font-medium text-sm"
+              />
+              <span
+                class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 pointer-events-none"
+              >
+                <i class="fa-solid fa-chevron-down text-xs"></i>
+              </span>
+            </div>
+
+            <!-- Dropdown hasil pencarian -->
+            <div
+              id="mabaDropdown"
+              class="hidden absolute z-20 mt-2 w-full max-h-72 overflow-y-auto bg-white border border-slate-300 rounded-xl shadow-2xl shadow-black/40 divide-y divide-slate-200"
+            ></div>
+
+            <p
+              id="mabaEmptyState"
+              class="hidden text-xs text-slate-400 mt-2.5 pl-1"
+            >
+              <i class="fa-regular fa-circle-question mr-1"></i>
+              Nama tidak ditemukan. Coba kata kunci lain atau cek ejaan.
+            </p>
+          </div>
+
+          <!-- NPM otomatis terisi -->
+          <div>
+            <label
+              class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5"
+              >NPM</label
+            >
+            <div class="relative">
+              <span
+                class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400"
               >
                 <i class="fa-solid fa-id-badge"></i>
               </span>
               <input
                 type="text"
-                placeholder="Masukkan NPM maba..."
-                class="w-full pl-11 pr-4 py-3 bg-slate-900/60 rounded-xl border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all font-medium text-sm"
+                id="npmField"
+                readonly
+                placeholder="Otomatis terisi"
+                class="w-full pl-11 pr-4 py-3 bg-slate-100 rounded-xl border border-slate-300/70 text-slate-400 placeholder-slate-400 cursor-not-allowed font-medium text-sm"
               />
             </div>
           </div>
-          <!-- Input Nama -->
-          <div>
-            <label
-              class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5"
-              >Nama Lengkap Maba</label
-            >
-            <div class="relative">
-              <span
-                class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-500"
-              >
-                <i class="fa-solid fa-signature"></i>
-              </span>
-              <input
-                type="text"
-                placeholder="Nama mahasiswa baru..."
-                class="w-full pl-11 pr-4 py-3 bg-slate-900/60 rounded-xl border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all font-medium text-sm"
-              />
-            </div>
+        </div>
+
+        <!-- Kartu konfirmasi maba terpilih -->
+        <div
+          id="selectedMabaCard"
+          class="hidden mt-5 flex items-center gap-4 bg-indigo-500/5 border border-indigo-500/30 rounded-xl p-4"
+        >
+          <div
+            id="selectedMabaAvatar"
+            class="w-11 h-11 shrink-0 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-bold text-sm"
+          ></div>
+          <div class="min-w-0">
+            <p
+              id="selectedMabaName"
+              class="text-sm font-bold text-slate-800 truncate"
+            ></p>
+            <p id="selectedMabaMeta" class="text-xs text-slate-400 mt-0.5"></p>
           </div>
+          <button
+            type="button"
+            id="clearMabaBtn"
+            class="ml-auto shrink-0 text-xs font-semibold text-slate-400 hover:text-rose-400 transition-colors flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-lg border border-slate-300"
+          >
+            <i class="fa-solid fa-rotate-left"></i> Ganti
+          </button>
         </div>
       </section>
 
@@ -142,11 +168,11 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <!-- PANEL KEAKTIFAN -->
         <div
-          class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-slate-700/40 shadow-xl shadow-slate-950/20 flex flex-col justify-between hover:border-emerald-500/30 transition-all group"
+          class="bg-white backdrop-blur-md rounded-2xl p-6 md:p-8 border border-slate-200 shadow-xl shadow-slate-200/60 flex flex-col justify-between hover:border-emerald-500/30 transition-all group"
         >
           <div>
             <div
-              class="flex items-center justify-between border-b border-slate-700/60 pb-5 mb-6"
+              class="flex items-center justify-between border-b border-slate-200 pb-5 mb-6"
             >
               <div class="flex items-center gap-3.5">
                 <span
@@ -155,7 +181,7 @@
                   <i class="fa-solid fa-trophy text-lg"></i>
                 </span>
                 <div>
-                  <h3 class="text-xl font-bold text-white">
+                  <h3 class="text-xl font-bold text-slate-900">
                     Apresiasi Keaktifan
                   </h3>
                   <p class="text-xs text-slate-400 mt-0.5">
@@ -177,29 +203,29 @@
                 >
                 <div class="relative">
                   <select
-                    class="w-full px-4 py-3 bg-slate-900/60 rounded-xl border border-slate-700 text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all text-sm appearance-none cursor-pointer"
+                    class="w-full px-4 py-3 bg-white rounded-xl border border-slate-300 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all text-sm appearance-none cursor-pointer"
                   >
-                    <option value="" class="bg-slate-800">
+                    <option value="" class="bg-white">
                       Pilih bentuk keaktifan...
                     </option>
-                    <option value="tanya" class="bg-slate-800">
+                    <option value="tanya" class="bg-white">
                       Aktif Bertanya / Mengemukakan Pendapat
                     </option>
-                    <option value="jawab" class="bg-slate-800">
+                    <option value="jawab" class="bg-white">
                       Menjawab Pertanyaan Pemateri
                     </option>
-                    <option value="bakat" class="bg-slate-800">
+                    <option value="bakat" class="bg-white">
                       Unjuk Bakat & Potensi Diri
                     </option>
-                    <option value="yelyel" class="bg-slate-800">
+                    <option value="yelyel" class="bg-white">
                       Inisiator / Pemimpin Yel-Yel
                     </option>
-                    <option value="lainnya" class="bg-slate-800">
+                    <option value="lainnya" class="bg-white">
                       Aksi Solidaritas & Tindakan Positif Lainnya
                     </option>
                   </select>
                   <span
-                    class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-500 pointer-events-none"
+                    class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 pointer-events-none"
                   >
                     <i class="fa-solid fa-chevron-down text-xs"></i>
                   </span>
@@ -220,19 +246,19 @@
                   </button>
                   <button
                     type="button"
-                    class="py-2.5 rounded-xl border border-slate-700 bg-slate-900/40 text-slate-300 font-bold text-sm transition-all hover:border-emerald-500/60 hover:bg-emerald-500/5 hover:text-emerald-400"
+                    class="py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-400 font-bold text-sm transition-all hover:border-emerald-500/60 hover:bg-emerald-500/5 hover:text-emerald-400"
                   >
                     +10
                   </button>
                   <button
                     type="button"
-                    class="py-2.5 rounded-xl border border-slate-700 bg-slate-900/40 text-slate-300 font-bold text-sm transition-all hover:border-emerald-500/60 hover:bg-emerald-500/5 hover:text-emerald-400"
+                    class="py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-400 font-bold text-sm transition-all hover:border-emerald-500/60 hover:bg-emerald-500/5 hover:text-emerald-400"
                   >
                     +15
                   </button>
                   <button
                     type="button"
-                    class="py-2.5 rounded-xl border border-slate-700 bg-slate-900/40 text-slate-300 font-bold text-sm transition-all hover:border-emerald-500/60 hover:bg-emerald-500/5 hover:text-emerald-400"
+                    class="py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-400 font-bold text-sm transition-all hover:border-emerald-500/60 hover:bg-emerald-500/5 hover:text-emerald-400"
                   >
                     +20
                   </button>
@@ -247,13 +273,13 @@
                 <textarea
                   rows="3"
                   placeholder="Tulis catatan pendukung keaktifan disini..."
-                  class="w-full px-4 py-3 bg-slate-900/60 rounded-xl border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all text-sm resize-none"
+                  class="w-full px-4 py-3 bg-white rounded-xl border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all text-sm resize-none"
                 ></textarea>
               </div>
             </form>
           </div>
 
-          <div class="mt-8 pt-5 border-t border-slate-700/40">
+          <div class="mt-8 pt-5 border-t border-slate-200">
             <button
               type="submit"
               class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-slate-950 font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-emerald-950/50 transition-all flex items-center justify-center gap-2 transform active:scale-[0.99]"
@@ -266,20 +292,22 @@
 
         <!-- PANEL PELANGGARAN -->
         <div
-          class="bg-slate-800/50 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-slate-700/40 shadow-xl shadow-slate-950/20 flex flex-col justify-between hover:border-rose-500/30 transition-all group"
+          class="bg-white backdrop-blur-md rounded-2xl p-6 md:p-8 border border-slate-200 shadow-xl shadow-slate-200/60 flex flex-col justify-between hover:border-rose-500/30 transition-all group"
         >
           <div>
             <div
-              class="flex items-center justify-between border-b border-slate-700/60 pb-5 mb-6"
+              class="flex items-center justify-between border-b border-slate-200 pb-5 mb-6"
             >
               <div class="flex items-center gap-3.5">
                 <span
-                  class="p-3 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 group-hover:bg-rose-50 group-hover:text-slate-950 transition-all duration-300"
+                  class="p-3 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 group-hover:bg-rose-500 group-hover:text-slate-950 transition-all duration-300"
                 >
                   <i class="fa-solid fa-triangle-exclamation text-lg"></i>
                 </span>
                 <div>
-                  <h3 class="text-xl font-bold text-white">Log Pelanggaran</h3>
+                  <h3 class="text-xl font-bold text-slate-900">
+                    Log Pelanggaran
+                  </h3>
                   <p class="text-xs text-slate-400 mt-0.5">
                     Pencatatan tindakan indisipliner
                   </p>
@@ -299,23 +327,30 @@
                 >
                 <div class="relative">
                   <select
-                    class="w-full px-4 py-3 bg-slate-900/60 rounded-xl border border-slate-700 text-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500 transition-all text-sm appearance-none cursor-pointer"
+                    id="pelanggaranKategori"
+                    class="w-full px-4 py-3 bg-white rounded-xl border border-slate-300 text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500 transition-all text-sm appearance-none cursor-pointer"
                   >
-                    <option value="" class="bg-slate-800">
-                      Pilih tingkatan...
+                    <option value="" class="bg-white">
+                      Pilih bentuk pelanggaran...
                     </option>
-                    <option value="ringan" class="bg-slate-800">
-                      Pelanggaran Ringan (Atribut salah/tidak lengkap)
+                    <option value="atribut" data-poin="5" class="bg-white">
+                      Atribut Tidak Lengkap / Salah
                     </option>
-                    <option value="sedang" class="bg-slate-800">
-                      Pelanggaran Sedang (Terlambat masuk sesi, tidak fokus)
+                    <option value="terlambat" data-poin="10" class="bg-white">
+                      Terlambat Masuk Sesi
                     </option>
-                    <option value="berat" class="bg-slate-800">
-                      Pelanggaran Berat (Keributan, etika buruk, destruktif)
+                    <option value="fokus" data-poin="10" class="bg-white">
+                      Tidak Fokus / Bermain HP Saat Materi
+                    </option>
+                    <option value="ribut" data-poin="15" class="bg-white">
+                      Keributan / Mengganggu Ketertiban
+                    </option>
+                    <option value="destruktif" data-poin="20" class="bg-white">
+                      Etika Buruk / Tindakan Destruktif
                     </option>
                   </select>
                   <span
-                    class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-500 pointer-events-none"
+                    class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400 pointer-events-none"
                   >
                     <i class="fa-solid fa-chevron-down text-xs"></i>
                   </span>
@@ -325,53 +360,247 @@
               <div>
                 <label
                   class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5"
-                  >Sanksi & Tindakan Langsung</label
+                  >Pengurangan Poin (Otomatis)</label
                 >
-                <div class="relative">
-                  <span
-                    class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-500"
+                <div class="grid grid-cols-4 gap-3" id="pelanggaranPoinGroup">
+                  <div
+                    data-poin="5"
+                    class="poin-pelanggaran py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-400 font-bold text-sm text-center transition-all"
                   >
-                    <i class="fa-solid fa-gavel"></i>
-                  </span>
-                  <input
-                    type="text"
-                    placeholder="Contoh: Resume materi / Teguran lisan formal..."
-                    class="w-full pl-11 pr-4 py-3 bg-slate-900/60 rounded-xl border border-slate-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500 transition-all text-sm font-medium"
-                  />
+                    -5
+                  </div>
+                  <div
+                    data-poin="10"
+                    class="poin-pelanggaran py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-400 font-bold text-sm text-center transition-all"
+                  >
+                    -10
+                  </div>
+                  <div
+                    data-poin="15"
+                    class="poin-pelanggaran py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-400 font-bold text-sm text-center transition-all"
+                  >
+                    -15
+                  </div>
+                  <div
+                    data-poin="20"
+                    class="poin-pelanggaran py-2.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-400 font-bold text-sm text-center transition-all"
+                  >
+                    -20
+                  </div>
                 </div>
+                <p class="text-xs text-slate-400 mt-2.5 pl-1">
+                  <i class="fa-regular fa-circle-question mr-1"></i>
+                  Poin terisi otomatis berdasarkan klasifikasi yang dipilih.
+                </p>
               </div>
 
               <div>
                 <label
                   class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5"
-                  >Jumlah Pengurangan Poin</label
+                  >Deskripsi / Kronologi Pelanggaran</label
                 >
-                <div class="relative max-w-[160px]">
-                  <span
-                    class="absolute inset-y-0 left-0 flex items-center pl-4 text-rose-400 font-bold text-base"
-                  >
-                    -
-                  </span>
-                  <input
-                    type="number"
-                    placeholder="00"
-                    class="w-full pl-8 pr-4 py-3 bg-slate-900/60 rounded-xl border border-slate-700 text-rose-400 placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500 transition-all font-bold text-base"
-                  />
-                </div>
+                <textarea
+                  rows="3"
+                  placeholder="Tulis catatan pendukung pelanggaran disini..."
+                  class="w-full px-4 py-3 bg-white rounded-xl border border-slate-300 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-rose-500 transition-all text-sm resize-none"
+                ></textarea>
               </div>
             </form>
           </div>
 
-          <div class="mt-8 pt-5 border-t border-slate-700/40">
+          <div class="mt-8 pt-5 border-t border-slate-200">
             <button
               type="submit"
               class="w-full bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-rose-950/50 transition-all flex items-center justify-center gap-2 transform active:scale-[0.99]"
             >
-              <i class="fa-solid fa-ban text-base"></i> Terapkan Sanksi
+              <i class="fa-solid fa-circle-minus text-base"></i> Simpan &
+              Kurangi Poin
             </button>
           </div>
         </div>
       </div>
     </div>
+
+    <script>
+      // ==========================================
+      // DATA MAHASISWA BARU — GANTI DENGAN DATA ASLI
+      // (bisa disambungkan ke backend/API nantinya)
+      // ==========================================
+      const mabaData = [
+        {
+          npm: "20260101",
+          name: "Ahmad Fauzi Ramadhan",
+          kelompok: "Kelompok 1",
+        },
+        { npm: "20260102", name: "Siti Nur Aisyah", kelompok: "Kelompok 1" },
+        {
+          npm: "20260103",
+          name: "Muhammad Rizky Pratama",
+          kelompok: "Kelompok 2",
+        },
+        { npm: "20260104", name: "Dewi Ayu Lestari", kelompok: "Kelompok 2" },
+        {
+          npm: "20260105",
+          name: "Bagas Aditya Nugroho",
+          kelompok: "Kelompok 3",
+        },
+        { npm: "20260106", name: "Putri Wulandari", kelompok: "Kelompok 3" },
+        { npm: "20260107", name: "Rangga Saputra", kelompok: "Kelompok 4" },
+        {
+          npm: "20260108",
+          name: "Nabila Zahra Salsabila",
+          kelompok: "Kelompok 4",
+        },
+        { npm: "20260109", name: "Fajar Nur Hidayat", kelompok: "Kelompok 5" },
+        { npm: "20260110", name: "Intan Permata Sari", kelompok: "Kelompok 5" },
+        {
+          npm: "20260111",
+          name: "Yusuf Maulana Ibrahim",
+          kelompok: "Kelompok 6",
+        },
+        {
+          npm: "20260112",
+          name: "Ratna Kusuma Wardani",
+          kelompok: "Kelompok 6",
+        },
+      ];
+
+      const searchInput = document.getElementById("searchMaba");
+      const dropdown = document.getElementById("mabaDropdown");
+      const emptyState = document.getElementById("mabaEmptyState");
+      const npmField = document.getElementById("npmField");
+      const selectedCard = document.getElementById("selectedMabaCard");
+      const selectedAvatar = document.getElementById("selectedMabaAvatar");
+      const selectedName = document.getElementById("selectedMabaName");
+      const selectedMeta = document.getElementById("selectedMabaMeta");
+      const clearBtn = document.getElementById("clearMabaBtn");
+
+      function getInitials(name) {
+        return name
+          .split(" ")
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((w) => w[0])
+          .join("")
+          .toUpperCase();
+      }
+
+      function renderDropdown(list) {
+        if (list.length === 0) {
+          dropdown.classList.add("hidden");
+          emptyState.classList.remove("hidden");
+          return;
+        }
+        emptyState.classList.add("hidden");
+        dropdown.innerHTML = list
+          .map(
+            (m) => `
+            <button
+              type="button"
+              data-npm="${m.npm}"
+              class="maba-option w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-indigo-500/10 transition-colors"
+            >
+              <span class="w-9 h-9 shrink-0 rounded-lg bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-bold text-xs">
+                ${getInitials(m.name)}
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold text-slate-800 truncate">${m.name}</span>
+                <span class="block text-xs text-slate-400">${m.npm} &middot; ${m.kelompok}</span>
+              </span>
+            </button>
+          `,
+          )
+          .join("");
+        dropdown.classList.remove("hidden");
+
+        dropdown.querySelectorAll(".maba-option").forEach((btn) => {
+          btn.addEventListener("click", () => selectMaba(btn.dataset.npm));
+        });
+      }
+
+      function filterMaba(query) {
+        const q = query.trim().toLowerCase();
+        if (q === "") return mabaData;
+        return mabaData.filter(
+          (m) => m.name.toLowerCase().includes(q) || m.npm.includes(q),
+        );
+      }
+
+      function selectMaba(npm) {
+        const m = mabaData.find((x) => x.npm === npm);
+        if (!m) return;
+
+        searchInput.value = m.name;
+        npmField.value = m.npm;
+
+        selectedAvatar.textContent = getInitials(m.name);
+        selectedName.textContent = m.name;
+        selectedMeta.textContent = `${m.npm} · ${m.kelompok}`;
+        selectedCard.classList.remove("hidden");
+
+        dropdown.classList.add("hidden");
+        emptyState.classList.add("hidden");
+      }
+
+      function resetMaba() {
+        searchInput.value = "";
+        npmField.value = "";
+        selectedCard.classList.add("hidden");
+        dropdown.classList.add("hidden");
+        emptyState.classList.add("hidden");
+        searchInput.focus();
+      }
+
+      searchInput.addEventListener("focus", () => {
+        renderDropdown(filterMaba(searchInput.value));
+      });
+
+      searchInput.addEventListener("input", () => {
+        npmField.value = "";
+        selectedCard.classList.add("hidden");
+        renderDropdown(filterMaba(searchInput.value));
+      });
+
+      clearBtn.addEventListener("click", resetMaba);
+
+      // Tutup dropdown saat klik di luar area combobox
+      document.addEventListener("click", (e) => {
+        if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+          dropdown.classList.add("hidden");
+        }
+      });
+
+      // ==========================================
+      // AUTO-HIGHLIGHT POIN SESUAI KATEGORI PELANGGARAN
+      // ==========================================
+      const pelanggaranKategori = document.getElementById(
+        "pelanggaranKategori",
+      );
+      const poinItems = document.querySelectorAll(".poin-pelanggaran");
+
+      const poinActiveClass = [
+        "border-rose-500/40",
+        "bg-rose-500/10",
+        "text-rose-400",
+      ];
+      const poinIdleClass = [
+        "border-slate-300",
+        "bg-slate-100",
+        "text-slate-400",
+      ];
+
+      pelanggaranKategori.addEventListener("change", () => {
+        const selected =
+          pelanggaranKategori.options[pelanggaranKategori.selectedIndex];
+        const poin = selected.dataset.poin || null;
+
+        poinItems.forEach((item) => {
+          const isActive = poin && item.dataset.poin === poin;
+          item.classList.remove(...poinActiveClass, ...poinIdleClass);
+          item.classList.add(...(isActive ? poinActiveClass : poinIdleClass));
+          item.classList.toggle("scale-[1.03]", isActive);
+        });
+      });
+    </script>
   </body>
 </html>

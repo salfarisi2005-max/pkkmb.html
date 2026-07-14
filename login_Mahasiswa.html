@@ -3,22 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PMB UNILAM - Login Mahasiswa Baru</title>
+    <title>PMB UNILAM - Login Sistem</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-      /* Smooth transition custom */
       .custom-transition {
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       }
     </style>
   </head>
   <body
-    class="bg-gradient-to-br from-slate-100 via-indigo-500 to-blue-900 min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8 font-sans"
+    class="bg-gradient-to-br from-slate-100 via-indigo-500 to-blue-900 min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8 font-sans relative overflow-x-hidden"
   >
+    <!-- CONTAINER FLASH NOTIFICATION / TOAST -->
+    <div
+      id="flashNotification"
+      class="fixed top-5 right-5 z-50 transition-all duration-500 ease-out transform -translate-y-5 opacity-0 pointer-events-none flex items-center p-4 mb-4 w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-emerald-100"
+    >
+      <div
+        class="inline-flex items-center justify-center shrink-0 w-10 h-10 text-emerald-500 bg-emerald-50 rounded-xl"
+      >
+        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+      </div>
+      <div class="ms-3 text-sm font-medium text-slate-800">
+        <span class="font-bold block text-emerald-600">Login Berhasil!</span>
+        <span class="text-slate-500 text-xs"
+          >Mengalihkan Anda ke Dashboard...</span
+        >
+      </div>
+    </div>
+
     <div
       class="bg-white/75 backdrop-blur-lg w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-2 min-h-[550px] custom-transition border border-white/40"
     >
+      <!-- Panel Informasi Samping -->
       <div
         class="hidden md:flex flex-col justify-between p-12 bg-gradient-to-br from-blue-600/85 to-indigo-700/85 text-white relative overflow-hidden"
       >
@@ -29,35 +47,40 @@
           class="absolute -bottom-20 -right-20 w-60 h-60 bg-indigo-500/20 rounded-full blur-2xl"
         ></div>
 
-        <!-- Header Instansi -->
-        <div class="flex items-center space-x-3 z-10">
+        <!-- Header Instansi (Logo Ekstra Besar tanpa Background & Teks Proporsional) -->
+        <div class="flex items-center space-x-6 z-10">
           <img
-            src="unilam.png"
-            alt=""
-            class="w-24 h-24 rounded-full border-2 bg-white"
+            src="gambar/LOGO UNILAM (ACADEMIC SEAL).png"
+            alt="Logo UNILAM"
+            class="w-28 h-28 object-contain filter drop-shadow-lg"
           />
-          <span class="font-bold tracking-wider text-2xl"
-            >UNIVERSITAS LA TANSA MASHIRO</span
-          >
+          <div class="flex flex-col justify-center">
+            <span
+              class="font-black tracking-widest text-4xl uppercase leading-none drop-shadow-md"
+              >UNILAM</span
+            >
+            <span
+              class="text-xs text-blue-100/90 tracking-widest uppercase font-bold mt-2.5 drop-shadow-xs"
+            >
+              Portal Akademik
+            </span>
+          </div>
         </div>
 
-        <div class="space-y-4 z-10">
+        <!-- Teks Sambutan -->
+        <div class="space-y-4 z-10 mb-auto mt-12">
           <h2 class="text-3xl font-black leading-tight tracking-tight">
             Mulai Langkah <br />Akademik Anda di Sini.
           </h2>
           <p class="text-blue-50 text-sm leading-relaxed opacity-90">
-            Selamat datang di Portal Penerimaan Mahasiswa Baru. Silakan masuk
-            untuk melanjutkan proses pendaftaran atau memantau status seleksi
-            Anda.
+            Selamat Datang di Portal PKKMB Wujudkan pengalaman PKKMB yang lebih
+            modern melalui platform digital terintegrasi. Akses informasi,
+            layanan, dan seluruh aktivitas dalam satu sistem.
           </p>
-        </div>
-
-        <div class="text-xs text-blue-100/80 z-10 flex items-center space-x-1">
-          <i data-lucide="shield-check" class="w-4 h-4"></i>
-          <span>Sistem Keamanan PMB Terintegrasi</span>
         </div>
       </div>
 
+      <!-- Panel Form Login -->
       <div
         class="p-8 sm:p-12 flex flex-col justify-center bg-white/40 backdrop-blur-sm"
       >
@@ -68,43 +91,44 @@
             <i data-lucide="graduation-cap" class="w-4 h-4 text-blue-600"></i>
             <span
               class="text-xs font-bold text-blue-700 uppercase tracking-wider"
-              >MAHASISWA BARU</span
+              >PORTAL LOGIN</span
             >
           </div>
           <h1
             class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight"
           >
-            PMB UNILAM
+            PKKMB-KT UNILAM
           </h1>
           <p class="text-sm font-medium text-slate-500 mt-1">
-            Silakan login menggunakan akun mahasiswa Anda
+            Silakan login menggunakan Email dan Password Anda
           </p>
         </div>
 
         <form class="space-y-5" onsubmit="return false;">
+          <!-- Field Email -->
           <div>
             <label
-              for="username"
+              for="email"
               class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2"
             >
-              Username / No. Pendaftaran
+              Alamat Email
             </label>
             <div class="relative group">
               <div
                 class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400 group-focus-within:text-blue-600 custom-transition"
               >
-                <i data-lucide="user" class="w-5 h-5"></i>
+                <i data-lucide="mail" class="w-5 h-5"></i>
               </div>
               <input
-                type="text"
-                id="username"
-                required
-                placeholder="Masukkan username Anda"
+                type="email"
+                id="email"
+                placeholder="Masukkan email terdaftar"
                 class="w-full pl-11 pr-4 py-3 border border-slate-300/60 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100 bg-white/50 focus:bg-white custom-transition shadow-sm"
               />
             </div>
           </div>
 
+          <!-- Field Password -->
           <div>
             <div class="flex justify-between items-center mb-2">
               <label
@@ -129,7 +153,6 @@
               <input
                 type="password"
                 id="password"
-                required
                 placeholder="Masukkan password Anda"
                 class="w-full pl-11 pr-12 py-3 border border-slate-300/60 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100 bg-white/50 focus:bg-white custom-transition shadow-sm"
               />
@@ -144,40 +167,16 @@
             </div>
           </div>
 
-          <div class="flex items-center pt-1">
-            <label
-              class="flex items-center space-x-2.5 text-slate-600 cursor-pointer select-none text-sm group"
-            >
-              <input
-                type="checkbox"
-                class="w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-500 accent-blue-600 custom-transition"
-              />
-              <span class="group-hover:text-slate-800 custom-transition"
-                >Biarkan saya tetap masuk</span
-              >
-            </label>
-          </div>
-
-          <button
-            type="submit"
-            class="w-full py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:scale-[0.99] text-white font-bold rounded-xl text-sm shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 custom-transition flex items-center justify-center space-x-2 cursor-pointer mt-2"
+          <!-- Tombol Masuk -->
+          <a
+            id="loginButton"
+            href="dashboard_mahasiswa.html"
+            class="w-full py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:scale-[0.99] text-white font-bold rounded-xl text-sm shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30 custom-transition flex items-center justify-center space-x-2 cursor-pointer mt-2 text-center"
           >
-            <a href="dashboard_mahasiswa.html">Masuk ke Akun</a>
+            <span>Masuk ke Akun</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
+          </a>
         </form>
-
-        <div class="text-center mt-8 pt-6 border-t border-slate-200/60">
-          <p class="text-sm text-slate-500">
-            Belum memiliki akun PMB?
-            <a
-              href="sign_up_Mahasiswa.html"
-              class="font-bold text-blue-600 hover:text-blue-700 hover:underline custom-transition"
-            >
-              Daftar Sekarang
-            </a>
-          </p>
-    
       </div>
     </div>
 
@@ -199,6 +198,26 @@
 
         // Render ulang ikon yang berubah
         lucide.createIcons();
+      });
+
+      // Logika Intersep Klik Link "Masuk ke Akun"
+      const loginButton = document.getElementById("loginButton");
+      const flashNotification = document.getElementById("flashNotification");
+
+      loginButton.addEventListener("click", function (e) {
+        e.preventDefault();
+        const targetUrl = this.getAttribute("href");
+
+        flashNotification.classList.remove(
+          "opacity-0",
+          "-translate-y-5",
+          "pointer-events-none",
+        );
+        flashNotification.classList.add("opacity-100", "translate-y-0");
+
+        setTimeout(function () {
+          window.location.href = targetUrl;
+        }, 2000);
       });
     </script>
   </body>
